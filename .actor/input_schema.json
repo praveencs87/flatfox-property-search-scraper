@@ -1,0 +1,33 @@
+{
+    "title": "Flatfox Property Search Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "List of Flatfox search URLs (e.g. https://flatfox.ch/en/search/?offer_type=RENT).",
+            "editor": "requestListSources",
+            "default": [{"url": "https://flatfox.ch/en/search/?offer_type=RENT"}],
+            "prefill": [{"url": "https://flatfox.ch/en/search/?offer_type=RENT"}]
+        },
+        "maxItems": {
+            "title": "Max Items",
+            "type": "integer",
+            "description": "Maximum number of properties to extract",
+            "editor": "number",
+            "minimum": 1,
+            "default": 100,
+            "prefill": 100
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy settings. EU/Switzerland Residential proxies strongly recommended.",
+            "editor": "proxy",
+            "default": { "useApifyProxy": true },
+            "prefill": { "useApifyProxy": true }
+        }
+    },
+    "required": ["startUrls"]
+}

@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "name": "flatfox-property-search-scraper",
+    "title": "Flatfox Property Search Scraper",
+    "description": "Scrape Flatfox to extract Swiss real estate properties, pricing, location data, amenities, and agent contact details.",
+    "version": "1.0",
+    "isPublic": true,
+    "seoTitle": "Flatfox Scraper: Extract Swiss Real Estate Data",
+    "seoDescription": "Scrape Flatfox.ch to build datasets of Swiss rental and purchase properties, track market prices, and generate real estate leads.",
+    "categories": ["REAL_ESTATE", "DATA_EXTRACTION", "LEAD_GENERATION", "BUSINESS"],
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 4096
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 8192,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "property-extracted",
+            "pricePerEvent": 0.004,
+            "description": "Charged per property listing extracted"
+        }
+    ],
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Extracted Flatfox Properties",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["title", "price", "location", "rooms", "url"]
+                    }
+                }
+            }
+        }
+    }
+}
